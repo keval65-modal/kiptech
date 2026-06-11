@@ -1,6 +1,5 @@
 import Hero from "@/components/sections/Hero";
 import Products from "@/components/sections/Products";
-import Stats from "@/components/sections/Stats";
 import WhyChoose from "@/components/sections/WhyChoose";
 import Process from "@/components/sections/Process";
 import Industries from "@/components/sections/Industries";
@@ -16,7 +15,6 @@ export default function Home() {
     <>
       <Hero />
       <Products />
-      <Stats />
       <WhyChoose />
       <Process />
       <Industries />

@@ -23,12 +23,17 @@ export const siteConfig = {
   },
 };
 
-export const stats = [
-  { value: 5, suffix: "+", label: "Products Built" },
-  { value: 100, suffix: "%", label: "End-to-End Development" },
-  { value: 100, suffix: "%", label: "Mobile + Web + Cloud Expertise" },
-  { value: 100, suffix: "%", label: "AI Integration Ready" },
-];
+export const projectTypes = [
+  { value: "mobile-app", label: "Mobile App" },
+  { value: "web-app", label: "Web Application" },
+  { value: "saas", label: "SaaS Platform" },
+  { value: "marketplace", label: "Marketplace" },
+  { value: "ai-automation", label: "AI / Automation" },
+  { value: "enterprise", label: "Enterprise Software" },
+  { value: "erp-crm", label: "ERP / CRM System" },
+  { value: "ui-ux", label: "UI/UX Design" },
+  { value: "other", label: "Other" },
+] as const;
 
 export type Product = {
   slug: string;

@@ -1,10 +1,13 @@
+import { projectTypes } from "@/lib/constants";
+
 export type ContactFormPayload = {
   name: string;
   email: string;
   company?: string;
   preferredDate?: string;
   preferredTime?: string;
-  message: string;
+  projectType: string;
+  projectTypeOther?: string;
 };
 
 function formatPreferredTime(payload: ContactFormPayload): string {
@@ -13,32 +16,25 @@ function formatPreferredTime(payload: ContactFormPayload): string {
   return `${parts.join(" at ")} (IST)`;
 }
 
-export function formatContactPlainText(payload: ContactFormPayload): string {
+export function getProjectTypeLabel(payload: ContactFormPayload): string {
+  if (payload.projectType === "other") {
+    return payload.projectTypeOther?.trim() || "Other";
+  }
+  return projectTypes.find((type) => type.value === payload.projectType)?.label || payload.projectType;
+}
+
+export function formatWhatsAppMessage(payload: ContactFormPayload): string {
   return [
-    "New consultation request — KIPTECH",
+    "Hi KIPTECH, I'd like to discuss a project.",
     "",
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
-    `Company: ${payload.company || "—"}`,
+    `Company: ${payload.company?.trim() || "—"}`,
+    `Project type: ${getProjectTypeLabel(payload)}`,
     `Best time to connect: ${formatPreferredTime(payload)}`,
-    "",
-    "Message:",
-    payload.message,
   ].join("\n");
 }
 
-export function formatContactHtml(payload: ContactFormPayload): string {
-  const esc = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  return `
-    <h2>New consultation request</h2>
-    <p><strong>Name:</strong> ${esc(payload.name)}</p>
-    <p><strong>Email:</strong> <a href="mailto:${esc(payload.email)}">${esc(payload.email)}</a></p>
-    <p><strong>Company:</strong> ${esc(payload.company || "—")}</p>
-    <p><strong>Best time to connect:</strong> ${esc(formatPreferredTime(payload))}</p>
-    <hr />
-    <p><strong>Message:</strong></p>
-    <p>${esc(payload.message).replace(/\n/g, "<br />")}</p>
-  `;
+export function buildWhatsAppUrl(payload: ContactFormPayload, whatsappNumber: string): string {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(formatWhatsAppMessage(payload))}`;
 }

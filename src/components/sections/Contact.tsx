@@ -2,65 +2,47 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Instagram, Linkedin, MessageCircle, Send, CheckCircle, MapPin, Loader2 } from "lucide-react";
+import { Mail, Phone, Instagram, Linkedin, MessageCircle, CheckCircle, MapPin } from "lucide-react";
 import FadeIn from "@/components/ui/FadeIn";
 import KiptechMap from "@/components/KiptechMap";
-import { siteConfig } from "@/lib/constants";
-import { formatContactPlainText } from "@/lib/contact-message";
+import { projectTypes, siteConfig } from "@/lib/constants";
+import { buildWhatsAppUrl } from "@/lib/contact-message";
 
 const inputClass =
   "w-full px-4 py-3 rounded-xl bg-void/50 border border-magic/20 text-foreground placeholder:text-muted/50 focus:border-magic focus:ring-2 focus:ring-magic/20 outline-none transition-all";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [mailtoLink, setMailtoLink] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
     preferredDate: "",
     preferredTime: "",
-    message: "",
+    projectType: "",
+    projectTypeOther: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError("");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send message.");
-      }
-
-      const plainText = formatContactPlainText(formData);
-
-      if (data.emailFallback) {
-        const subject = encodeURIComponent(`Consultation request from ${formData.name}`);
-        const body = encodeURIComponent(plainText);
-        setMailtoLink(`mailto:${siteConfig.email}?subject=${subject}&body=${body}`);
-      }
-
-      if (!data.whatsappSent && data.whatsappUrl) {
-        window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
-      }
-
-      setSubmitted(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.");
-    } finally {
-      setLoading(false);
+    if (!formData.projectType) {
+      setError("Please select a project type.");
+      return;
     }
+
+    if (formData.projectType === "other" && !formData.projectTypeOther.trim()) {
+      setError("Please describe your project type.");
+      return;
+    }
+
+    const url = buildWhatsAppUrl(formData, siteConfig.whatsapp);
+    setWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitted(true);
   };
 
   return (
@@ -75,7 +57,7 @@ export default function Contact() {
               Let&apos;s Build Your Next Product
             </h2>
             <p className="text-muted mt-4 text-lg">
-              Tell us about your vision. We&apos;ll respond within 24 hours with next steps.
+              Fill in your details and we&apos;ll open WhatsApp with a pre-filled message so you can reach us instantly.
             </p>
           </div>
         </FadeIn>
@@ -89,18 +71,20 @@ export default function Contact() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-12"
                 >
-                  <CheckCircle size={48} className="text-magic-light mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold mb-2">Request Sent!</h3>
+                  <CheckCircle size={48} className="text-emerald-400 mx-auto mb-4" />
+                  <h3 className="text-2xl font-bold mb-2">WhatsApp Ready</h3>
                   <p className="text-muted max-w-sm mx-auto">
-                    Your consultation details were sent to our email and WhatsApp. We&apos;ll get back to you within 24 hours.
+                    Your details are in the message. Send it in WhatsApp to complete your request — we&apos;ll reply within 24 hours.
                   </p>
-                  {mailtoLink && (
+                  {whatsappUrl && (
                     <a
-                      href={mailtoLink}
-                      className="inline-flex items-center gap-2 mt-4 text-sm text-magic-light hover:text-white transition-colors"
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-2xl bg-emerald-500 text-white font-medium hover:bg-emerald-400 transition-colors"
                     >
-                      <Mail size={16} />
-                      Also send via your email app
+                      <MessageCircle size={18} />
+                      Open WhatsApp again
                     </a>
                   )}
                 </motion.div>
@@ -150,6 +134,49 @@ export default function Contact() {
                     />
                   </div>
                   <div>
+                    <label htmlFor="projectType" className="block text-sm font-medium mb-2">
+                      What type of project do you want to build?
+                    </label>
+                    <select
+                      id="projectType"
+                      required
+                      value={formData.projectType}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          projectType: e.target.value,
+                          projectTypeOther: e.target.value === "other" ? formData.projectTypeOther : "",
+                        })
+                      }
+                      className={`${inputClass} cursor-pointer`}
+                    >
+                      <option value="" disabled>
+                        Select a project type
+                      </option>
+                      {projectTypes.map((type) => (
+                        <option key={type.value} value={type.value}>
+                          {type.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {formData.projectType === "other" && (
+                    <div>
+                      <label htmlFor="projectTypeOther" className="block text-sm font-medium mb-2">
+                        Tell us your project type
+                      </label>
+                      <input
+                        id="projectTypeOther"
+                        type="text"
+                        required
+                        value={formData.projectTypeOther}
+                        onChange={(e) => setFormData({ ...formData, projectTypeOther: e.target.value })}
+                        className={inputClass}
+                        placeholder="Describe your project"
+                      />
+                    </div>
+                  )}
+                  <div>
                     <p className="block text-sm font-medium mb-2">
                       What is the best time to connect with you?
                     </p>
@@ -182,20 +209,6 @@ export default function Contact() {
                     </div>
                     <p className="text-xs text-muted/70 mt-2">Optional — pick a date and time that works for you (IST).</p>
                   </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      required
-                      rows={5}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className={`${inputClass} resize-none`}
-                      placeholder="Tell us about your project..."
-                    />
-                  </div>
                   {error && (
                     <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
                       {error}
@@ -203,20 +216,10 @@ export default function Contact() {
                   )}
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-magic to-magic-dark text-white font-medium rounded-2xl hover:shadow-magic transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 text-white font-medium rounded-2xl hover:bg-emerald-400 hover:shadow-lg transition-all"
                   >
-                    {loading ? (
-                      <>
-                        <Loader2 size={18} className="animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        Send Message
-                        <Send size={18} className="group-hover:translate-x-1 transition-transform" />
-                      </>
-                    )}
+                    Continue on WhatsApp
+                    <MessageCircle size={18} className="group-hover:scale-110 transition-transform" />
                   </button>
                 </form>
               )}
