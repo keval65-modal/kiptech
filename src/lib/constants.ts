@@ -231,13 +231,6 @@ export const caseStudies = featuredProducts.map((p) => ({
   features: p.features,
   technologies: p.technologies,
 }));
-
-export const testimonials = [
-  { quote: "KIPTECH approached our product with the rigor of a co-founder. The quality of engineering and design exceeded our expectations.", author: "Founder", role: "Marketplace Startup", company: "Client testimonial coming soon" },
-  { quote: "They didn't just build what we asked for — they challenged our assumptions and helped us build something better.", author: "CEO", role: "SaaS Company", company: "Client testimonial coming soon" },
-  { quote: "From MVP to production in record time, with architecture that scaled as we grew. Exactly what we needed.", author: "CTO", role: "Enterprise Client", company: "Client testimonial coming soon" },
-];
-
 export const blogPosts = [
   { slug: "app-development-cost", title: "How Much Does It Cost to Build an App?", excerpt: "A practical guide to understanding what drives app development costs and how to budget wisely.", date: "Coming Soon" },
   { slug: "ai-for-small-business", title: "AI for Small Businesses", excerpt: "How ambitious businesses can leverage AI without enterprise budgets or complexity.", date: "Coming Soon" },

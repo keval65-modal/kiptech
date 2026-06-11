@@ -7,7 +7,6 @@ import Industries from "@/components/sections/Industries";
 import Technologies from "@/components/sections/Technologies";
 import Services from "@/components/sections/Services";
 import CaseStudies from "@/components/sections/CaseStudies";
-import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
@@ -24,7 +23,6 @@ export default function Home() {
       <Technologies />
       <Services />
       <CaseStudies />
-      <Testimonials />
       <FAQ />
       <Blog />
       <Contact />
