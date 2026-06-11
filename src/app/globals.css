@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-midnight text-foreground antialiased;
+  }
+
+  body.magic-cursor-active,
+  body.magic-cursor-active * {
+    cursor: none !important;
+  }
+
+  ::selection {
+    @apply bg-magic/30 text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-elevated/60 backdrop-blur-xl border border-magic/20;
+  }
+
+  .glass-dark {
+    @apply bg-void/80 backdrop-blur-xl border border-magic/15;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-magic-light via-magic to-brand;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28 lg:py-32;
+  }
+
+  .magic-border {
+    @apply border border-magic/20 hover:border-magic/40 transition-colors;
+  }
+
+  .magic-card {
+    @apply bg-elevated/80 backdrop-blur-sm border border-magic/15 shadow-card hover:border-magic/30 hover:shadow-glow transition-all;
+  }
+}
+
+.kiptech-map .leaflet-control-zoom a {
+  background: rgba(13, 8, 24, 0.9) !important;
+  color: #f0ebf8 !important;
+  border-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+.kiptech-map .leaflet-control-zoom a:hover {
+  background: rgba(31, 22, 64, 0.95) !important;
+}
+
+.kiptech-map .leaflet-control-attribution {
+  background: rgba(13, 8, 24, 0.75) !important;
+  color: #9d8fb8 !important;
+  font-size: 10px;
+}
+
+.kiptech-map .leaflet-control-attribution a {
+  color: #c084fc !important;
+}
+
+.kiptech-map .leaflet-marker-icon.kiptech-map-marker-wrap {
+  width: 36px !important;
+  height: 44px !important;
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.kiptech-map-pin {
+  position: relative;
+  width: 36px;
+  height: 44px;
+  box-sizing: border-box;
+}
+
+.kiptech-map-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #15102a;
+  border: 2px solid rgba(168, 85, 247, 0.55);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45);
+}
+
+.kiptech-map-pin::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: url("/logo-icon.png") center / contain no-repeat;
+  pointer-events: none;
+}
