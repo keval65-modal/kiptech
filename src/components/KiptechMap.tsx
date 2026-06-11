@@ -40,12 +40,14 @@ export default function KiptechMap() {
       pin.className = "kiptech-map-pin";
       pin.setAttribute("role", "img");
       pin.setAttribute("aria-label", "KIPTECH office location");
+      pin.innerHTML =
+        '<div class="kiptech-map-pin-head"><div class="kiptech-map-pin-logo" aria-hidden="true"></div></div><div class="kiptech-map-pin-point" aria-hidden="true"></div>';
 
       const icon = L.divIcon({
         className: "kiptech-map-marker-wrap",
         html: pin,
-        iconSize: [36, 44],
-        iconAnchor: [18, 44],
+        iconSize: [32, 42],
+        iconAnchor: [16, 42],
       });
 
       L.marker([lat, lng], { icon }).addTo(map);

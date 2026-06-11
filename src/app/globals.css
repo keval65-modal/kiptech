@@ -68,39 +68,47 @@
 }
 
 .kiptech-map .leaflet-marker-icon.kiptech-map-marker-wrap {
-  width: 36px !important;
-  height: 44px !important;
+  width: 32px !important;
+  height: 42px !important;
   border: none !important;
   background: transparent !important;
   overflow: visible !important;
 }
 
 .kiptech-map-pin {
-  position: relative;
-  width: 36px;
-  height: 44px;
-  box-sizing: border-box;
-}
-
-.kiptech-map-pin::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #15102a;
-  border: 2px solid rgba(168, 85, 247, 0.55);
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45);
-}
-
-.kiptech-map-pin::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 18px;
-  height: 18px;
-  transform: translateX(-50%);
-  background: url("/logo-icon.png") center / contain no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  height: 42px;
   pointer-events: none;
+}
+
+.kiptech-map-pin-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #15102a;
+  border: 2px solid rgba(168, 85, 247, 0.65);
+  box-shadow: 0 2px 12px rgba(168, 85, 247, 0.45);
+  z-index: 1;
+}
+
+.kiptech-map-pin-logo {
+  width: 16px;
+  height: 16px;
+  background: url("/logo-icon.png") center / contain no-repeat;
+}
+
+.kiptech-map-pin-point {
+  width: 0;
+  height: 0;
+  margin-top: -5px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 11px solid #7c3aed;
+  filter: drop-shadow(0 2px 4px rgba(124, 58, 237, 0.35));
 }
