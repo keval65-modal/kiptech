@@ -1,54 +1,53 @@
 "use client";
 
-import { Target, Rocket, Layers, Cpu, Sparkles, HeartHandshake } from "lucide-react";
+import {
+  Target,
+  Rocket,
+  Sparkles,
+  Layers,
+  Cpu,
+  Heart,
+} from "lucide-react";
 import FadeIn from "@/components/ui/FadeIn";
-import BrandName from "@/components/BrandName";
 import { whyChoose } from "@/lib/constants";
 
 const iconMap: Record<string, React.ReactNode> = {
-  target: <Target size={24} />,
-  rocket: <Rocket size={24} />,
-  layers: <Layers size={24} />,
-  cpu: <Cpu size={24} />,
-  sparkles: <Sparkles size={24} />,
-  heart: <HeartHandshake size={24} />,
+  target: <Target size={22} />,
+  rocket: <Rocket size={22} />,
+  sparkles: <Sparkles size={22} />,
+  layers: <Layers size={22} />,
+  cpu: <Cpu size={22} />,
+  heart: <Heart size={22} />,
 };
 
 export default function WhyChoose() {
   return (
-    <section id="why-us" className="section-padding bg-surface/50">
+    <section id="why-us" className="section-padding">
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <FadeIn direction="right">
-            <div>
-              <span className="text-magic-light text-sm font-semibold tracking-wide uppercase inline-flex items-center gap-1.5">
-                Why <BrandName height={16} />
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-3 tracking-tight inline-flex items-center gap-2 flex-wrap">
-                Why Choose <BrandName height={36} />
-              </h2>
-              <p className="text-muted mt-4 text-lg leading-relaxed">
-                We&apos;re not just developers — we&apos;re product partners who understand
-                what it takes to build software that users love and businesses depend on.
-              </p>
-            </div>
-          </FadeIn>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {whyChoose.map((item, index) => (
-              <FadeIn key={item.title} delay={index * 0.08} direction="left">
-                <div className="flex gap-4 p-5 magic-card rounded-2xl">
-                  <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-magic/15 text-magic-light flex items-center justify-center">
-                    {iconMap[item.icon]}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
+        <FadeIn>
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <span className="text-magic-light text-sm font-semibold tracking-widest uppercase">
+              Our Philosophy
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-3 tracking-tight">
+              {whyChoose.title}
+            </h2>
+            <p className="text-muted mt-6 text-lg leading-relaxed">{whyChoose.description}</p>
           </div>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {whyChoose.items.map((item, index) => (
+            <FadeIn key={item.title} delay={index * 0.06}>
+              <div className="magic-card rounded-2xl p-7 h-full hover:border-magic/35 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-magic/15 text-magic-light flex items-center justify-center mb-5">
+                  {iconMap[item.icon]}
+                </div>
+                <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
+                <p className="text-muted text-sm leading-relaxed">{item.description}</p>
+              </div>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>

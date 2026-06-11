@@ -103,6 +103,15 @@
   background: url("/logo-icon.png") center / contain no-repeat;
 }
 
+.date-input {
+  color-scheme: dark;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
 .kiptech-map-pin-point {
   width: 0;
   height: 0;

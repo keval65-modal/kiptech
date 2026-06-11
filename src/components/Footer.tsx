@@ -1,4 +1,5 @@
-import { Instagram } from "lucide-react";
+import Link from "next/link";
+import { Instagram, Linkedin } from "lucide-react";
 import { siteConfig, footerLinks } from "@/lib/constants";
 import Logo from "@/components/Logo";
 import BrandName from "@/components/BrandName";
@@ -7,17 +8,24 @@ export default function Footer() {
   return (
     <footer className="bg-void text-foreground border-t border-magic/10 relative z-10">
       <div className="absolute inset-0 bg-gradient-to-t from-magic/5 to-transparent pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <div className="lg:col-span-2">
-            <div className="mb-4">
-              <Logo height={36} />
-            </div>
-            <p className="text-muted max-w-md leading-relaxed">
-              A software product studio building mobile apps, web platforms, AI-powered
-              solutions, and custom business software for startups and enterprises.
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+          <div className="sm:col-span-2 lg:col-span-2">
+            <Logo height={36} />
+            <p className="text-muted max-w-sm leading-relaxed mt-5 text-sm">
+              A product engineering studio that partners with founders and businesses to design,
+              build, and scale exceptional digital products — from mobile apps to enterprise platforms.
             </p>
-            <div className="flex gap-4 mt-6">
+            <div className="flex gap-3 mt-6">
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-xl bg-magic/10 flex items-center justify-center hover:bg-magic transition-colors text-magic-light hover:text-white"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={18} />
+              </a>
               <a
                 href={siteConfig.social.instagram}
                 target="_blank"
@@ -31,24 +39,47 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-muted hover:text-magic-light transition-colors text-sm"
-                  >
+              {footerLinks.company.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors inline-flex items-center gap-2">
                     {link.label}
-                  </a>
+                    {"badge" in link && link.badge && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-magic/15 text-magic-light">{link.badge}</span>
+                    )}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm text-muted">
+            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Products</h4>
+            <ul className="space-y-3">
+              {footerLinks.products.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Services</h4>
+            <ul className="space-y-3 mb-8">
+              {footerLinks.services.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Contact</h4>
+            <ul className="space-y-2 text-sm text-muted">
               <li>
                 <a href={`mailto:${siteConfig.email}`} className="hover:text-magic-light transition-colors">
                   {siteConfig.email}
@@ -59,33 +90,23 @@ export default function Footer() {
                   {siteConfig.phone}
                 </a>
               </li>
-              <li>
-                <a
-                  href={siteConfig.address.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-magic-light transition-colors leading-relaxed"
-                >
-                  {siteConfig.address.line1}
-                  <br />
-                  {siteConfig.address.line2}
-                  <br />
-                  {siteConfig.address.city}
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-magic/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="border-t border-magic/10 mt-14 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted/60 text-sm">
-            <span className="inline-flex items-center gap-1.5">
-              &copy; {new Date().getFullYear()} <BrandName height={14} />. All rights reserved.
-            </span>
+            &copy; {new Date().getFullYear()}{" "}
+            <BrandName height={14} className="inline-flex align-middle mx-1" />
+            All rights reserved.
           </p>
-          <p className="text-muted/60 text-sm">
-            Building technology that moves businesses forward.
-          </p>
+          <div className="flex gap-6">
+            {footerLinks.legal.map((link) => (
+              <Link key={link.label} href={link.href} className="text-sm text-muted/60 hover:text-magic-light transition-colors">
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "KIPTECH",
-  tagline: "Building Technology That Moves Businesses Forward",
+  tagline: "Building Exceptional Digital Products That Scale Businesses",
   description:
-    "KIPTECH designs and develops mobile applications, AI-powered solutions, web platforms, marketplaces, and custom software for startups and enterprises.",
+    "KIPTECH is a product engineering studio that designs and develops mobile apps, AI-powered solutions, SaaS platforms, marketplaces, and enterprise software for ambitious startups and forward-thinking businesses.",
   url: "https://kiptech.io",
   email: "keval@kiptech.in",
   phone: "+917020872849",
@@ -18,27 +18,56 @@ export const siteConfig = {
       "https://www.google.com/maps/search/?api=1&query=Shop+no+2,+Supreme+Classic,+Salunkhe+Vihar+Road,+Pune+411048",
   },
   social: {
+    linkedin: "https://linkedin.com/company/kiptech",
     instagram: "https://instagram.com/kiptech",
   },
 };
 
 export const stats = [
   { value: 5, suffix: "+", label: "Products Built" },
-  { value: 100, suffix: "%", label: "Mobile & Web Expertise" },
+  { value: 100, suffix: "%", label: "End-to-End Development" },
+  { value: 100, suffix: "%", label: "Mobile + Web + Cloud Expertise" },
   { value: 100, suffix: "%", label: "AI Integration Ready" },
-  { value: 7, suffix: "", label: "End-to-End Development", suffixLabel: " Phases" },
 ];
 
-export const products = [
+export type Product = {
+  slug: string;
+  name: string;
+  emoji: string;
+  description: string;
+  longDescription: string;
+  problem: string;
+  solution: string;
+  features: string[];
+  technologies: string[];
+  gradient: string;
+  icon: string;
+  country?: string;
+  stage: "Live" | "In Development" | "Beta" | "Demo";
+  image: string;
+  links: { label: string; href: string }[];
+  featured?: boolean;
+};
+
+export const products: Product[] = [
   {
+    slug: "thru",
     name: "Thru",
+    emoji: "🚗",
     description:
-      "Marketplace platform connecting customers with local vendors through seamless ordering.",
+      "Hyperlocal marketplace platform connecting customers with nearby businesses through a seamless ordering experience.",
+    longDescription:
+      "Thru is a full-stack marketplace connecting consumers with local vendors — from discovery and ordering to fulfillment — built for scale across mobile and web.",
+    problem: "Local businesses lacked a unified digital channel to reach nearby customers efficiently.",
+    solution: "A hyperlocal marketplace with dedicated merchant and consumer apps, real-time ordering, and vendor management.",
+    features: ["Multi-vendor marketplace", "Merchant dashboard", "Consumer mobile app", "Order tracking", "Location-based discovery"],
+    technologies: ["React Native", "Next.js", "Node.js", "PostgreSQL", "Firebase"],
     gradient: "from-orange-400 to-brand",
     icon: "store",
     country: "India",
     stage: "Beta",
     image: "/products/thru.png",
+    featured: true,
     links: [
       { label: "App Intro", href: "https://www.thrulife.in" },
       { label: "Merchant App", href: "https://merchant.kiptech.in" },
@@ -46,104 +75,136 @@ export const products = [
     ],
   },
   {
+    slug: "vibesbnb",
     name: "VibesBNB",
+    emoji: "🏡",
     description:
-      "Vacation rental platform focused on unique stays and modern hospitality experiences.",
+      "Modern vacation rental and hospitality platform focused on unique stays and host management.",
+    longDescription:
+      "VibesBNB delivers a premium hospitality experience — helping hosts manage listings and guests discover distinctive stays worldwide.",
+    problem: "Hosts needed a modern platform to showcase unique properties and manage bookings seamlessly.",
+    solution: "A vacation rental platform with rich listing pages, booking flows, and host management tools.",
+    features: ["Property listings", "Booking management", "Host dashboard", "Guest reviews", "Payment integration"],
+    technologies: ["React", "Next.js", "Spring Boot", "PostgreSQL", "Google Cloud"],
     gradient: "from-rose-400 to-brand",
     icon: "home",
     country: "USA",
-    stage: "Prod",
+    stage: "Live",
     image: "/products/vibesbnb.png",
+    featured: true,
     links: [{ label: "Visit Site", href: "https://www.vibesbnb.com" }],
   },
   {
+    slug: "difm",
     name: "DIFM",
+    emoji: "🛠️",
     description:
-      "Service marketplace simplifying business and consumer task management.",
+      "Service marketplace designed to simplify business and consumer task management.",
+    longDescription:
+      "DIFM connects people who need tasks done with skilled providers — streamlining discovery, booking, and fulfillment for everyday services.",
+    problem: "Finding reliable service providers and managing tasks was fragmented and time-consuming.",
+    solution: "A service marketplace with structured task flows, provider profiles, and end-to-end booking.",
+    features: ["Service discovery", "Provider matching", "Task management", "Ratings & reviews", "In-app messaging"],
+    technologies: ["React", "Next.js", "Node.js", "Firebase", "Docker"],
     gradient: "from-amber-400 to-brand",
     icon: "tasks",
     country: "UK",
     stage: "Beta",
     image: "/products/difm.png",
+    featured: true,
     links: [{ label: "Visit Site", href: "https://difm-eight.vercel.app/" }],
   },
   {
+    slug: "gnez",
+    name: "Gamerz Nation",
+    emoji: "🎮",
+    description:
+      "Gamerz Nation eSports HQ — gaming lounge platform for competitive play, custom PC builds, and session bookings.",
+    longDescription:
+      "Gamerz Nation (gnez.in) powers a premium esports lounge experience — from session bookings and tournaments to custom PC builds and community engagement.",
+    problem: "Gaming lounges needed a digital platform to manage sessions, events, and community engagement.",
+    solution: "An esports HQ platform with session booking, event management, and hardware showcase.",
+    features: ["Session booking", "Tournament management", "Custom PC showcase", "Community features", "Lounge dashboard"],
+    technologies: ["Next.js", "React", "Node.js", "Firebase"],
+    gradient: "from-cyan-400 to-brand",
+    icon: "gamepad",
+    country: "India",
+    stage: "Live",
+    image: "/products/gnez.png",
+    featured: true,
+    links: [{ label: "Visit Site", href: "https://gnez.in" }],
+  },
+  {
+    slug: "pawsbnb",
     name: "PawsBNB",
+    emoji: "🐾",
     description:
       "Luxury pet-first accommodations platform connecting owners with curated, vet-verified stays.",
+    longDescription:
+      "PawsBNB reimagines pet-friendly travel with vet-verified hosts and curated luxury stays for pets and their owners.",
+    problem: "Pet owners lacked trusted, premium accommodation options designed specifically for their pets.",
+    solution: "A pet-first hospitality platform with verified hosts, detailed pet profiles, and curated stays.",
+    features: ["Vet-verified hosts", "Pet profiles", "Curated listings", "Booking system", "Review platform"],
+    technologies: ["React", "Next.js", "Node.js", "Firebase"],
     gradient: "from-violet-400 to-brand",
     icon: "paw",
     stage: "Demo",
     image: "/products/pawsbnb.png",
+    featured: true,
     links: [{ label: "Visit Site", href: "https://pawsbnb.vercel.app/" }],
   },
-  {
-    name: "Gnez",
-    description:
-      "Esports HQ and gaming lounge platform for competitive play, custom PC builds, and session bookings.",
-    gradient: "from-cyan-400 to-brand",
-    icon: "gamepad",
-    country: "India",
-    stage: "Prod",
-    image: "/products/gnez.png",
-    links: [{ label: "Visit Site", href: "https://gnez.in" }],
-  },
 ];
+
+export const featuredProducts = products.filter((p) => p.featured);
 
 export const services = [
-  { name: "Mobile App Development", icon: "smartphone" },
-  { name: "Web Application Development", icon: "globe" },
-  { name: "AI & Automation", icon: "brain" },
-  { name: "Marketplace Platforms", icon: "shopping" },
-  { name: "SaaS Products", icon: "cloud" },
-  { name: "Custom ERP & CRM Systems", icon: "database" },
-  { name: "Cloud Infrastructure", icon: "server" },
-  { name: "API Development", icon: "code" },
-  { name: "UI/UX Design", icon: "palette" },
-  { name: "WhatsApp Business Integrations", icon: "message" },
+  { name: "Mobile App Development", description: "Native and cross-platform apps built for performance, scale, and exceptional UX.", icon: "smartphone" },
+  { name: "Web Applications", description: "Modern, responsive web platforms engineered for speed and reliability.", icon: "globe" },
+  { name: "SaaS Platforms", description: "Multi-tenant SaaS products with subscription billing and admin dashboards.", icon: "cloud" },
+  { name: "Marketplace Development", description: "Two-sided marketplaces with payments, discovery, and vendor management.", icon: "shopping" },
+  { name: "AI Automation", description: "Intelligent workflows, chatbots, and AI-powered features integrated into your product.", icon: "brain" },
+  { name: "Enterprise Software", description: "Mission-critical systems designed for security, compliance, and scale.", icon: "building" },
+  { name: "ERP & CRM Systems", description: "Custom business systems that unify operations, sales, and customer data.", icon: "database" },
+  { name: "API Development", description: "Robust, documented APIs that connect your product ecosystem seamlessly.", icon: "code" },
+  { name: "UI/UX Design", description: "Research-driven interfaces that users love and investors notice.", icon: "palette" },
+  { name: "Cloud Infrastructure", description: "Scalable cloud architecture on Google Cloud, Docker, and modern DevOps.", icon: "server" },
 ];
 
-export const whyChoose = [
-  {
-    title: "Product-first mindset",
-    description: "We build products that solve real problems, not just features.",
-    icon: "target",
-  },
-  {
-    title: "Startup experience",
-    description: "We've been in your shoes — we know what it takes to launch fast.",
-    icon: "rocket",
-  },
-  {
-    title: "Scalable architecture",
-    description: "Built to grow with your business from day one to millions of users.",
-    icon: "layers",
-  },
-  {
-    title: "Modern technologies",
-    description: "Latest frameworks and tools for performance, security, and maintainability.",
-    icon: "cpu",
-  },
-  {
-    title: "Beautiful user experiences",
-    description: "Pixel-perfect interfaces that users love and remember.",
-    icon: "sparkles",
-  },
-  {
-    title: "Long-term support",
-    description: "We're partners for the journey, not just the launch.",
-    icon: "heart",
-  },
-];
+export const whyChoose = {
+  title: "Built by Product Builders",
+  description:
+    "Unlike traditional agencies, KIPTECH actively creates and scales its own technology products. That experience allows us to engineer software with the mindset of founders, not just developers.",
+  items: [
+    { title: "Product-first thinking", description: "Every decision is guided by user value and business outcomes.", icon: "target" },
+    { title: "Startup expertise", description: "We've launched products from zero — we know what speed and focus require.", icon: "rocket" },
+    { title: "Beautiful UI/UX", description: "Interfaces that feel premium, intuitive, and conversion-optimized.", icon: "sparkles" },
+    { title: "Scalable architecture", description: "Systems engineered to grow from MVP to millions of users.", icon: "layers" },
+    { title: "AI-native solutions", description: "AI integrated thoughtfully — not as a gimmick, but as real leverage.", icon: "cpu" },
+    { title: "Long-term partnerships", description: "We're invested beyond launch — in your growth, not just the invoice.", icon: "heart" },
+  ],
+};
 
 export const processSteps = [
-  { step: "01", title: "Discovery", description: "Understanding your vision, goals, and users." },
-  { step: "02", title: "Strategy", description: "Defining roadmap, scope, and success metrics." },
-  { step: "03", title: "Design", description: "Crafting intuitive interfaces and experiences." },
-  { step: "04", title: "Development", description: "Building with clean, scalable code." },
-  { step: "05", title: "Testing", description: "Rigorous QA across devices and scenarios." },
-  { step: "06", title: "Deployment", description: "Launching to production with confidence." },
-  { step: "07", title: "Growth & Support", description: "Ongoing optimization and partnership." },
+  { step: "01", title: "Discovery", description: "Understanding your vision, users, and market opportunity." },
+  { step: "02", title: "Strategy", description: "Defining roadmap, scope, and measurable success criteria." },
+  { step: "03", title: "UI/UX Design", description: "Crafting intuitive, premium interfaces and experiences." },
+  { step: "04", title: "Development", description: "Building with clean, scalable, production-grade code." },
+  { step: "05", title: "Testing", description: "Rigorous QA across devices, edge cases, and performance." },
+  { step: "06", title: "Launch", description: "Deploying to production with confidence and monitoring." },
+  { step: "07", title: "Growth & Support", description: "Ongoing optimization, features, and strategic partnership." },
+];
+
+export const industries = [
+  { name: "Startups", icon: "rocket" },
+  { name: "Healthcare", icon: "heart-pulse" },
+  { name: "Pharmacies", icon: "pill" },
+  { name: "Hospitality", icon: "hotel" },
+  { name: "Real Estate", icon: "building" },
+  { name: "Retail", icon: "shopping-bag" },
+  { name: "Logistics", icon: "truck" },
+  { name: "Service Businesses", icon: "wrench" },
+  { name: "E-commerce", icon: "cart" },
+  { name: "Enterprise", icon: "briefcase" },
 ];
 
 export const technologies = [
@@ -153,58 +214,90 @@ export const technologies = [
   "Spring Boot",
   "Firebase",
   "PostgreSQL",
-  "Google Cloud",
   "Docker",
+  "Google Cloud",
   "AI APIs",
+  "WhatsApp Business",
   "Node.js",
+  "TypeScript",
+];
+
+export const caseStudies = featuredProducts.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  image: p.image,
+  problem: p.problem,
+  solution: p.solution,
+  features: p.features,
+  technologies: p.technologies,
+}));
+
+export const testimonials = [
+  { quote: "KIPTECH approached our product with the rigor of a co-founder. The quality of engineering and design exceeded our expectations.", author: "Founder", role: "Marketplace Startup", company: "Client testimonial coming soon" },
+  { quote: "They didn't just build what we asked for — they challenged our assumptions and helped us build something better.", author: "CEO", role: "SaaS Company", company: "Client testimonial coming soon" },
+  { quote: "From MVP to production in record time, with architecture that scaled as we grew. Exactly what we needed.", author: "CTO", role: "Enterprise Client", company: "Client testimonial coming soon" },
+];
+
+export const blogPosts = [
+  { slug: "app-development-cost", title: "How Much Does It Cost to Build an App?", excerpt: "A practical guide to understanding what drives app development costs and how to budget wisely.", date: "Coming Soon" },
+  { slug: "ai-for-small-business", title: "AI for Small Businesses", excerpt: "How ambitious businesses can leverage AI without enterprise budgets or complexity.", date: "Coming Soon" },
+  { slug: "mvp-vs-full-product", title: "MVP vs Full Product", excerpt: "When to ship fast, when to invest more, and how to make the right call for your stage.", date: "Coming Soon" },
+  { slug: "react-native-vs-flutter", title: "React Native vs Flutter", excerpt: "An honest comparison for founders choosing a mobile stack in 2026.", date: "Coming Soon" },
+  { slug: "startup-mistakes", title: "Startup Mistakes to Avoid", excerpt: "Lessons from building multiple products — and what we'd do differently.", date: "Coming Soon" },
 ];
 
 export const faqs = [
-  {
-    question: "How much does an app cost?",
-    answer:
-      "There is no one-size-fits-all price — it depends entirely on the complexity of your project, the features you need, integrations required, and your timeline. We provide a detailed, transparent quote after understanding your requirements during a discovery call.",
-  },
-  {
-    question: "How long does development take?",
-    answer:
-      "Development timelines depend on the complexity and scope of your project. Simpler products move faster; larger platforms with custom integrations take longer. We work in agile sprints with regular deliverables so you see steady progress throughout.",
-  },
-  {
-    question: "Do clients own the code?",
-    answer:
-      "Yes. Upon project completion and final payment, you receive full ownership of all source code, designs, and assets. We believe in transparent partnerships.",
-  },
-  {
-    question: "Can existing systems be integrated?",
-    answer:
-      "Absolutely. We specialize in integrating with existing ERPs, CRMs, payment gateways, and third-party APIs. Our team assesses your current stack and designs seamless connections.",
-  },
-  {
-    question: "Do you provide maintenance?",
-    answer:
-      "Yes. We offer ongoing maintenance plans including bug fixes, security updates, performance optimization, and feature enhancements. Many clients choose our monthly retainer for peace of mind.",
-  },
-  {
-    question: "Can AI be added later?",
-    answer:
-      "Definitely. We architect systems with extensibility in mind. AI features like chatbots, recommendations, and automation can be added at any stage without rebuilding from scratch.",
-  },
+  { question: "How much does an app cost?", answer: "There is no fixed price — it depends on complexity, features, integrations, and timeline. We provide a transparent, detailed quote after a discovery call where we understand your vision and requirements." },
+  { question: "How long does development take?", answer: "Timelines vary by scope. MVPs can ship in weeks; complex platforms take months. We work in agile sprints with regular deliverables so you see steady, measurable progress." },
+  { question: "Do clients own the source code?", answer: "Yes. Upon project completion and final payment, you receive full ownership of all source code, designs, and assets. We believe in transparent, founder-friendly partnerships." },
+  { question: "Can you sign an NDA?", answer: "Absolutely. We're happy to sign NDAs before any detailed discussions. Your ideas and intellectual property are always treated with strict confidentiality." },
+  { question: "Do you provide maintenance?", answer: "Yes. We offer ongoing maintenance including bug fixes, security updates, performance optimization, and feature enhancements. Many clients choose our monthly retainer for peace of mind." },
+  { question: "Can AI features be added later?", answer: "Definitely. We architect systems with extensibility in mind. AI features — chatbots, recommendations, automation — can be integrated at any stage without rebuilding from scratch." },
+  { question: "Do you publish apps to stores?", answer: "Yes. We handle App Store and Google Play submission, including assets, compliance, and release management as part of our mobile delivery process." },
+  { question: "Can existing systems be integrated?", answer: "Absolutely. We integrate with ERPs, CRMs, payment gateways, and third-party APIs. Our team assesses your current stack and designs seamless, reliable connections." },
 ];
 
 export const navLinks = [
-  { label: "Products", href: "#products" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
-  { label: "About", href: "#why-us" },
+  { label: "Work", href: "#case-studies" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const footerLinks = [
-  { label: "Products", href: "#products" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Technologies", href: "#technologies" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
+export const footerLinks = {
+  company: [
+    { label: "About", href: "#why-us" },
+    { label: "Process", href: "#process" },
+    { label: "Case Studies", href: "#case-studies" },
+    { label: "Blog", href: "/blog" },
+    { label: "Careers", href: "#", badge: "Coming Soon" },
+  ],
+  products: [
+    { label: "Thru", href: "/products#thru" },
+    { label: "VibesBNB", href: "/products#vibesbnb" },
+    { label: "DIFM", href: "/products#difm" },
+    { label: "Gamerz Nation", href: "/products#gnez" },
+    { label: "PawsBNB", href: "/products#pawsbnb" },
+    { label: "All Products", href: "/products" },
+  ],
+  services: [
+    { label: "Mobile Apps", href: "#services" },
+    { label: "Web Applications", href: "#services" },
+    { label: "SaaS Platforms", href: "#services" },
+    { label: "AI Automation", href: "#services" },
+    { label: "Enterprise Software", href: "#services" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms & Conditions", href: "/terms" },
+  ],
+};
+
+export const stageStyles: Record<string, string> = {
+  Live: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
+  Beta: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+  "In Development": "bg-blue-500/20 text-blue-300 border border-blue-500/30",
+  Demo: "bg-magic/20 text-magic-light border border-magic/30",
+};

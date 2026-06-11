@@ -23,18 +23,18 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — Software Product Studio`,
+    default: `${siteConfig.name} — Product Engineering Studio`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
+    "product engineering studio",
     "software development",
     "mobile apps",
-    "web development",
+    "SaaS development",
     "AI solutions",
     "marketplace platforms",
-    "SaaS",
-    "custom software",
+    "startup technology",
     "KIPTECH",
   ],
   authors: [{ name: "KIPTECH" }],
@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Software Product Studio`,
+    title: `${siteConfig.name} — Product Engineering Studio`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Software Product Studio`,
+    title: `${siteConfig.name} — Product Engineering Studio`,
     description: siteConfig.description,
   },
   robots: {

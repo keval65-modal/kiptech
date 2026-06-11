@@ -14,11 +14,7 @@ export default function Stats() {
             <FadeIn key={stat.label} delay={index * 0.1}>
               <div className="text-center lg:text-left">
                 <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-magic-light mb-2">
-                  <AnimatedCounter
-                    value={stat.value}
-                    suffix={stat.suffix}
-                    suffixLabel={"suffixLabel" in stat ? stat.suffixLabel : ""}
-                  />
+                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </div>
                 <p className="text-muted text-sm md:text-base">{stat.label}</p>
               </div>

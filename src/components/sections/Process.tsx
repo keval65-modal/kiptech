@@ -10,14 +10,14 @@ export default function Process() {
       <div className="max-w-7xl mx-auto">
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-magic-light text-sm font-semibold tracking-wide uppercase">
+            <span className="text-magic-light text-sm font-semibold tracking-widest uppercase">
               How We Work
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-3 tracking-tight">
               Development Process
             </h2>
             <p className="text-muted mt-4 text-lg">
-              A proven methodology from idea to launch and beyond.
+              A proven product engineering methodology — from discovery to growth.
             </p>
           </div>
         </FadeIn>
