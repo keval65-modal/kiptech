@@ -8,6 +8,7 @@ import {
   Cpu,
   Heart,
 } from "lucide-react";
+import SectionAmbience from "@/components/SectionAmbience";
 import FadeIn from "@/components/ui/FadeIn";
 import { whyChoose } from "@/lib/constants";
 
@@ -22,8 +23,9 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export default function WhyChoose() {
   return (
-    <section id="why-us" className="section-padding">
-      <div className="max-w-7xl mx-auto">
+    <section id="why-us" className="section-padding relative overflow-hidden">
+      <SectionAmbience />
+      <div className="relative max-w-7xl mx-auto">
         <FadeIn>
           <div className="max-w-3xl mx-auto text-center mb-16">
             <span className="text-magic-light text-sm font-semibold tracking-widest uppercase">

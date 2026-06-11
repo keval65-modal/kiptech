@@ -13,6 +13,7 @@ import {
   Palette,
   Building2,
 } from "lucide-react";
+import SectionAmbience from "@/components/SectionAmbience";
 import FadeIn from "@/components/ui/FadeIn";
 import { services } from "@/lib/constants";
 
@@ -31,8 +32,9 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export default function Services() {
   return (
-    <section id="services" className="section-padding bg-surface/30">
-      <div className="max-w-7xl mx-auto">
+    <section id="services" className="section-padding bg-surface/30 relative overflow-hidden">
+      <SectionAmbience variant="cool" />
+      <div className="relative max-w-7xl mx-auto">
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-magic-light text-sm font-semibold tracking-widest uppercase">

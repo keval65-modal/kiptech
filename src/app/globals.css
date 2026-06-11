@@ -19,6 +19,19 @@
   ::selection {
     @apply bg-magic/30 text-foreground;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-drift,
+    .animate-drift-slow,
+    .animate-float,
+    .animate-float-delayed,
+    .animate-float-slow,
+    .animate-twinkle,
+    .animate-pulse-soft,
+    .animate-rotate-slow {
+      animation: none !important;
+    }
+  }
 }
 
 @layer utilities {

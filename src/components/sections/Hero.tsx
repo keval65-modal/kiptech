@@ -2,35 +2,42 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Rocket, FolderOpen } from "lucide-react";
+import Parallax from "@/components/ui/Parallax";
+import SectionAmbience from "@/components/SectionAmbience";
+import { parallaxTransform, useParallaxMotion } from "@/hooks/useParallaxMotion";
 import { siteConfig } from "@/lib/constants";
 
 export default function Hero() {
+  const offset = useParallaxMotion();
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-midnight via-[#0d0818] to-[#120a24]" />
-      <div className="absolute top-1/4 right-[8%] w-[420px] h-[420px] rounded-full bg-magic/15 blur-[100px] animate-pulse-soft" />
-      <div className="absolute bottom-1/4 left-[5%] w-[320px] h-[320px] rounded-full bg-brand/10 blur-[80px] animate-float" />
-
-      <motion.div
-        className="absolute top-[20%] right-[18%] w-20 h-20 border border-magic/20 rounded-2xl rotate-12 animate-float-delayed"
-        aria-hidden
-      />
-      <motion.div
-        className="absolute bottom-[30%] right-[30%] w-12 h-12 bg-magic/10 rounded-full animate-float"
-        aria-hidden
-      />
-      <motion.div
-        className="absolute top-[40%] left-[12%] w-16 h-16 border border-brand/20 rounded-full animate-float-delayed"
-        aria-hidden
-      />
+      <SectionAmbience variant="cool" />
 
       <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(#c084fc 1px, transparent 1px), linear-gradient(90deg, #c084fc 1px, transparent 1px)`,
-          backgroundSize: "80px 80px",
-        }}
+        className="absolute top-1/4 right-[8%] w-[420px] h-[420px] rounded-full bg-magic/15 blur-[100px] animate-pulse-soft"
+        style={parallaxTransform(offset, 0.5)}
       />
+      <div
+        className="absolute bottom-1/4 left-[5%] w-[320px] h-[320px] rounded-full bg-brand/10 blur-[80px] animate-float-slow"
+        style={parallaxTransform(offset, 0.7)}
+      />
+
+      <Parallax speed={0.28} className="absolute top-[18%] right-[16%]">
+        <div className="w-24 h-24 border border-magic/25 rounded-3xl rotate-12 animate-drift backdrop-blur-sm bg-magic/5" />
+      </Parallax>
+      <Parallax speed={0.2} className="absolute bottom-[28%] right-[28%]">
+        <div className="w-14 h-14 bg-magic/10 rounded-full animate-float border border-magic/20" />
+      </Parallax>
+      <Parallax speed={0.32} className="absolute top-[38%] left-[10%]">
+        <div className="w-20 h-20 border border-brand/25 rounded-full animate-drift-slow" />
+      </Parallax>
+      <Parallax speed={0.24} className="absolute top-[62%] left-[22%]">
+        <span className="font-mono text-magic-light/15 text-2xl animate-drift">{`</>`}</span>
+      </Parallax>
+      <Parallax speed={0.18} className="absolute top-[24%] left-[38%]">
+        <span className="font-mono text-magic/20 text-lg animate-float-slow">const ship = true;</span>
+      </Parallax>
 
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-32 pb-24">
         <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>

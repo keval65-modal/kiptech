@@ -46,9 +46,13 @@ const config: Config = {
       animation: {
         float: "float 6s ease-in-out infinite",
         "float-delayed": "float 6s ease-in-out 2s infinite",
+        "float-slow": "float 9s ease-in-out infinite",
         "pulse-soft": "pulse-soft 4s ease-in-out infinite",
         shimmer: "shimmer 3s ease-in-out infinite",
         twinkle: "twinkle 4s ease-in-out infinite",
+        drift: "drift 14s ease-in-out infinite",
+        "drift-slow": "drift 20s ease-in-out infinite",
+        "rotate-slow": "rotate-slow 24s linear infinite",
       },
       keyframes: {
         float: {
@@ -66,6 +70,15 @@ const config: Config = {
         twinkle: {
           "0%, 100%": { opacity: "0.2", transform: "scale(1)" },
           "50%": { opacity: "1", transform: "scale(1.2)" },
+        },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) rotate(0deg)" },
+          "33%": { transform: "translate(14px, -18px) rotate(4deg)" },
+          "66%": { transform: "translate(-10px, 12px) rotate(-3deg)" },
+        },
+        "rotate-slow": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
         },
       },
     },

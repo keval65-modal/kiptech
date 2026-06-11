@@ -1,13 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionAmbience from "@/components/SectionAmbience";
 import FadeIn from "@/components/ui/FadeIn";
 import { processSteps } from "@/lib/constants";
 
 export default function Process() {
   return (
-    <section id="process" className="section-padding overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section id="process" className="section-padding relative overflow-hidden">
+      <SectionAmbience variant="warm" />
+      <div className="relative max-w-7xl mx-auto">
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-magic-light text-sm font-semibold tracking-widest uppercase">
