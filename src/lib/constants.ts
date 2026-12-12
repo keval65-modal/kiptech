@@ -256,12 +256,10 @@ export const faqs = [
 ];
 
 export const navLinks = [
-  { label: "Products", href: "/products" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Work", href: "#case-studies" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "The road", href: "/#road" },
+  { label: "Products", href: "/#products" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const footerLinks = {
@@ -294,8 +292,76 @@ export const footerLinks = {
 };
 
 export const stageStyles: Record<string, string> = {
-  Live: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
-  Beta: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
-  "In Development": "bg-blue-500/20 text-blue-300 border border-blue-500/30",
-  Demo: "bg-magic/20 text-magic-light border border-magic/30",
+  Live: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+  Beta: "bg-amber-50 text-amber-700 border border-amber-200",
+  "In Development": "bg-sky-50 text-sky-700 border border-sky-200",
+  Demo: "bg-violet-50 text-violet-700 border border-violet-200",
 };
+
+/** The five stations of the "Build the road" journey on the homepage. */
+export const journeySteps = [
+  {
+    id: "idea",
+    title: "Idea",
+    heading: "Discovery & strategy",
+    description:
+      "We dig into your users, market and numbers, then agree on what to build first and how we'll know it's working.",
+    icon: "lightbulb",
+  },
+  {
+    id: "design",
+    title: "Design",
+    heading: "Interfaces that feel obvious",
+    description:
+      "Flows, wireframes and polished UI, tested with real people before a line of production code is written.",
+    icon: "pen",
+  },
+  {
+    id: "build",
+    title: "Build",
+    heading: "Clean, scalable code",
+    description:
+      "Mobile, web, AI and backend, built in weekly sprints you can see, click through and steer.",
+    icon: "blocks",
+  },
+  {
+    id: "launch",
+    title: "Launch",
+    heading: "Ship with confidence",
+    description:
+      "QA across devices, store submissions and monitoring. Launch day should be boring, in the best way.",
+    icon: "rocket",
+  },
+  {
+    id: "scale",
+    title: "Scale",
+    heading: "Grow after go-live",
+    description:
+      "New features, performance work and support. We stay on the road with you long after launch.",
+    icon: "trending",
+  },
+] as const;
+
+/** Short labels used in chips and the ticker. */
+export const buildKinds = [
+  "Mobile apps",
+  "Web apps",
+  "SaaS platforms",
+  "Marketplaces",
+  "AI automation",
+  "Enterprise software",
+  "ERP & CRM",
+  "APIs",
+  "UI/UX design",
+  "Cloud infrastructure",
+];
+
+/** Stations shown on the journey rail, in page order. */
+export const stations = [
+  { id: "start", label: "Start" },
+  { id: "road", label: "The road" },
+  { id: "products", label: "Products" },
+  { id: "night", label: "Night shift" },
+  { id: "faq", label: "Questions" },
+  { id: "contact", label: "Destination" },
+] as const;

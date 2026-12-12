@@ -1,112 +1,89 @@
 import Link from "next/link";
-import { Instagram, Linkedin } from "lucide-react";
-import { siteConfig, footerLinks } from "@/lib/constants";
 import Logo from "@/components/Logo";
-import BrandName from "@/components/BrandName";
+import { buildKinds, featuredProducts, journeySteps, siteConfig } from "@/lib/constants";
+
+const year = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="bg-void text-foreground border-t border-magic/10 relative z-10">
-      <div className="absolute inset-0 bg-gradient-to-t from-magic/5 to-transparent pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
-          <div className="sm:col-span-2 lg:col-span-2">
-            <Logo height={36} />
-            <p className="text-muted max-w-sm leading-relaxed mt-5 text-sm">
-              A product engineering studio that partners with founders and businesses to design,
-              build, and scale exceptional digital products — from mobile apps to enterprise platforms.
-            </p>
-            <div className="flex gap-3 mt-6">
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-magic/10 flex items-center justify-center hover:bg-magic transition-colors text-magic-light hover:text-white"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-magic/10 flex items-center justify-center hover:bg-magic transition-colors text-magic-light hover:text-white"
-                aria-label="Instagram"
-              >
-                <Instagram size={18} />
-              </a>
-            </div>
-          </div>
-
+    <footer className="relative z-10 border-t border-ink/10 bg-cream px-6 pb-24 pt-16 md:pb-10 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors inline-flex items-center gap-2">
-                    {link.label}
-                    {"badge" in link && link.badge && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-magic/15 text-magic-light">{link.badge}</span>
-                    )}
+            <p className="text-sm font-medium">The road</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {journeySteps.map((s) => (
+                <li key={s.id}>
+                  <Link href="/#road" className="chip hover:border-ink/30 hover:text-ink">
+                    {s.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Products</h4>
-            <ul className="space-y-3">
-              {footerLinks.products.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors">
-                    {link.label}
+            <p className="text-sm font-medium">Products</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {featuredProducts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/products#${p.slug}`} className="chip hover:border-ink/30 hover:text-ink">
+                    {p.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Services</h4>
-            <ul className="space-y-3 mb-8">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-magic-light transition-colors">
-                    {link.label}
-                  </Link>
+            <p className="text-sm font-medium">What we build</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {buildKinds.slice(0, 6).map((k) => (
+                <li key={k} className="chip">
+                  {k}
                 </li>
               ))}
             </ul>
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted">Contact</h4>
-            <ul className="space-y-2 text-sm text-muted">
+          </div>
+          <div>
+            <p className="text-sm font-medium">Studio</p>
+            <ul className="mt-4 space-y-2 text-sm text-ink/65">
               <li>
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-magic-light transition-colors">
-                  {siteConfig.email}
-                </a>
+                <Link href="/products" className="hover:text-ink">
+                  All products
+                </Link>
               </li>
               <li>
-                <a href={`tel:${siteConfig.phone}`} className="hover:text-magic-light transition-colors">
-                  {siteConfig.phone}
+                <Link href="/blog" className="hover:text-ink">
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contact" className="hover:text-ink">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-ink">
+                  {siteConfig.email}
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-magic/10 mt-14 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted/60 text-sm">
-            &copy; {new Date().getFullYear()}{" "}
-            <BrandName height={14} className="inline-flex align-middle mx-1" />
-            All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            {footerLinks.legal.map((link) => (
-              <Link key={link.label} href={link.href} className="text-sm text-muted/60 hover:text-magic-light transition-colors">
-                {link.label}
-              </Link>
-            ))}
+        <div className="mt-20 flex flex-col gap-6 border-t border-ink/10 pt-6 text-xs text-ink/55 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Logo height={22} />
+            <span>© {year} KIPTECH · {siteConfig.address.city.replace(/\s*\d+$/, "")}</span>
+            <Link href="/privacy" className="hover:text-ink">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-ink">
+              Terms
+            </Link>
           </div>
+          <code className="font-mono text-ink/60 md:mr-16">
+            <span className="text-brand">$</span> npx kiptech init your-idea
+          </code>
         </div>
       </div>
     </footer>

@@ -11,7 +11,7 @@ export default function TermsPage() {
   return (
     <div className="pt-28 pb-20">
       <div className="max-w-2xl mx-auto px-6 md:px-12">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted hover:text-magic-light mb-10">
+        <Link href="/" className="flex w-fit items-center gap-2 text-sm text-muted hover:text-brand-ink mb-10">
           <ArrowLeft size={16} />
           Back to home
         </Link>

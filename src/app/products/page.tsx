@@ -18,7 +18,7 @@ export default function ProductsPage() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-magic-light transition-colors mb-10"
+          className="flex w-fit items-center gap-2 text-sm text-muted hover:text-brand-ink transition-colors mb-10"
         >
           <ArrowLeft size={16} />
           Back to home

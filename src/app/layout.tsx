@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import MagicBackground from "@/components/MagicBackground";
-import MagicCursor from "@/components/MagicCursor";
 import { siteConfig } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -23,7 +35,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — Product Engineering Studio`,
+    default: `${siteConfig.name} — Bring the idea. We build the road.`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -43,12 +55,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Product Engineering Studio`,
+    title: `${siteConfig.name} — Bring the idea. We build the road.`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Product Engineering Studio`,
+    title: `${siteConfig.name} — Bring the idea. We build the road.`,
     description: siteConfig.description,
   },
   robots: {
@@ -67,10 +79,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${interTight.variable} ${mono.variable} ${outfit.variable}`}
+    >
       <body className="font-sans relative">
-        <MagicBackground />
-        <MagicCursor />
         <Navbar />
         <main className="relative z-10">{children}</main>
         <Footer />

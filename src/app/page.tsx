@@ -1,29 +1,27 @@
-import Hero from "@/components/sections/Hero";
-import Products from "@/components/sections/Products";
-import WhyChoose from "@/components/sections/WhyChoose";
-import Process from "@/components/sections/Process";
-import Industries from "@/components/sections/Industries";
-import Technologies from "@/components/sections/Technologies";
-import Services from "@/components/sections/Services";
-import CaseStudies from "@/components/sections/CaseStudies";
-import FAQ from "@/components/sections/FAQ";
-import Blog from "@/components/sections/Blog";
-import Contact from "@/components/sections/Contact";
+import RoadChrome from "@/components/home/RoadChrome";
+import RoadCanvas from "@/components/road/RoadCanvas";
+import SmoothScroll from "@/components/road/SmoothScroll";
+import Hero from "@/components/home/Hero";
+import Journey from "@/components/home/Journey";
+import Products from "@/components/home/Products";
+import NightShift from "@/components/home/NightShift";
+import Faq from "@/components/home/Faq";
+import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Products />
-      <WhyChoose />
-      <Process />
-      <Industries />
-      <Technologies />
-      <Services />
-      <CaseStudies />
-      <FAQ />
-      <Blog />
-      <Contact />
+      <SmoothScroll />
+      <RoadChrome />
+      <RoadCanvas />
+      <div className="relative z-10">
+        <Hero />
+        <Journey />
+        <Products />
+        <NightShift />
+        <Faq />
+        <Contact />
+      </div>
     </>
   );
 }

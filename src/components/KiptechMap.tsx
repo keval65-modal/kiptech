@@ -29,11 +29,10 @@ export default function KiptechMap() {
         attributionControl: true,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 20,
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+        className: "kiptech-map-tiles",
       }).addTo(map);
 
       const pin = document.createElement("div");
@@ -68,7 +67,7 @@ export default function KiptechMap() {
         href={siteConfig.address.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-3 left-3 z-[1000] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-void/90 backdrop-blur-sm border border-magic/25 text-xs font-medium text-foreground hover:border-magic/50 transition-colors"
+        className="absolute top-3 left-3 z-[1000] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm border border-ink/10 text-xs font-medium text-ink shadow-soft hover:border-ink/30 transition-colors"
       >
         Open in Maps
         <ExternalLink size={12} />

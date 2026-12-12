@@ -1,98 +1,89 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Calendar } from "lucide-react";
-import { navLinks } from "@/lib/constants";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import { navLinks } from "@/lib/constants";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const ctaClass =
-    "inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-magic to-magic-dark text-white text-sm font-medium rounded-2xl hover:shadow-magic transition-all hover:-translate-y-0.5";
-
   return (
-    <>
-      <motion.header
-        initial={false}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "glass shadow-glow py-3" : "bg-void/40 backdrop-blur-md py-4"
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 py-2 transition-all duration-500 md:px-4 ${
+          scrolled ? "border border-white/70 bg-white/60 shadow-soft backdrop-blur-xl" : "border border-transparent"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between gap-4">
-          <Link href="/" className="group hover:opacity-90 transition-opacity shrink-0">
-            <Logo height={34} className="group-hover:scale-[1.02] transition-transform" />
-          </Link>
+        <Link href="/" aria-label="KIPTECH, back to top" className="pl-1">
+          <Logo height={30} />
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-4 py-2 text-sm text-ink/70 transition-colors hover:bg-white/70 hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link href="/#contact" className="btn-ink hidden !py-2.5 sm:inline-flex">
+            Start a project
+            <ArrowUpRight size={16} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-ink md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="glass-card mx-auto mt-2 flex max-w-7xl flex-col p-3 md:hidden"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-muted hover:text-foreground transition-colors"
+                onClick={() => setOpen(false)}
+                className="rounded-2xl px-4 py-3 text-base text-ink/80 hover:bg-white/70"
               >
                 {link.label}
               </Link>
             ))}
-          </div>
-
-          <div className="hidden md:block shrink-0">
-            <Link href="/#contact" className={ctaClass}>
-              <Calendar size={16} />
-              Book a Consultation
+            <Link href="/#contact" onClick={() => setOpen(false)} className="btn-ink mt-2 justify-center">
+              Start a project
+              <ArrowUpRight size={16} />
             </Link>
-          </div>
-
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-xl hover:bg-elevated transition-colors text-foreground"
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </nav>
-      </motion.header>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 glass pt-24 px-6 lg:hidden"
-          >
-            <div className="flex flex-col gap-5">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium text-muted hover:text-magic-light transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className={`${ctaClass} justify-center mt-4`}
-              >
-                <Calendar size={16} />
-                Book a Consultation
-              </Link>
-            </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

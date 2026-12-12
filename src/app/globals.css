@@ -8,43 +8,72 @@
   }
 
   body {
-    @apply bg-midnight text-foreground antialiased;
-  }
-
-  body.magic-cursor-active,
-  body.magic-cursor-active * {
-    cursor: none !important;
+    @apply bg-cream text-ink antialiased;
   }
 
   ::selection {
-    @apply bg-magic/30 text-foreground;
+    @apply bg-brand/25 text-ink;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-drift,
-    .animate-drift-slow,
+    html {
+      scroll-behavior: auto;
+    }
+
     .animate-float,
-    .animate-float-delayed,
     .animate-float-slow,
+    .animate-marquee,
     .animate-twinkle,
-    .animate-pulse-soft,
-    .animate-rotate-slow {
+    .animate-scroll-hint {
       animation: none !important;
     }
   }
 }
 
+@layer components {
+  /* Frosted card that floats over the sky. */
+  .glass-card {
+    @apply rounded-4xl border border-white/70 bg-white/55 shadow-card backdrop-blur-2xl;
+  }
+
+  /* Same card for the night sky. */
+  .glass-night {
+    @apply rounded-4xl border border-white/10 bg-night-deep/55 shadow-card backdrop-blur-2xl;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-ink/60;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink/10 bg-white/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/70;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white transition-all hover:bg-ink-soft hover:shadow-card;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-ink/70 transition-colors hover:text-ink;
+  }
+}
+
 @layer utilities {
+  /* Legacy helpers still used by the sub-pages. */
   .glass {
-    @apply bg-elevated/60 backdrop-blur-xl border border-magic/20;
+    @apply bg-white/70 backdrop-blur-xl border border-ink/10;
   }
 
   .glass-dark {
-    @apply bg-void/80 backdrop-blur-xl border border-magic/15;
+    @apply bg-white/80 backdrop-blur-xl border border-ink/10;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-magic-light via-magic to-brand;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand to-magic;
   }
 
   .section-padding {
@@ -52,32 +81,30 @@
   }
 
   .magic-border {
-    @apply border border-magic/20 hover:border-magic/40 transition-colors;
+    @apply border border-ink/10 hover:border-ink/20 transition-colors;
   }
 
   .magic-card {
-    @apply bg-elevated/80 backdrop-blur-sm border border-magic/15 shadow-card hover:border-magic/30 hover:shadow-glow transition-all;
+    @apply bg-white border border-ink/10 shadow-soft hover:shadow-card transition-all;
   }
 }
 
-.kiptech-map .leaflet-control-zoom a {
-  background: rgba(13, 8, 24, 0.9) !important;
-  color: #f0ebf8 !important;
-  border-color: rgba(168, 85, 247, 0.25) !important;
-}
+/* ---------- Map ---------- */
 
-.kiptech-map .leaflet-control-zoom a:hover {
-  background: rgba(31, 22, 64, 0.95) !important;
+.kiptech-map .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #17131f !important;
+  border-color: rgba(23, 19, 31, 0.12) !important;
 }
 
 .kiptech-map .leaflet-control-attribution {
-  background: rgba(13, 8, 24, 0.75) !important;
-  color: #9d8fb8 !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #6b6475 !important;
   font-size: 10px;
 }
 
 .kiptech-map .leaflet-control-attribution a {
-  color: #c084fc !important;
+  color: #c9443b !important;
 }
 
 .kiptech-map .leaflet-marker-icon.kiptech-map-marker-wrap {
@@ -104,9 +131,9 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #15102a;
-  border: 2px solid rgba(168, 85, 247, 0.65);
-  box-shadow: 0 2px 12px rgba(168, 85, 247, 0.45);
+  background: #ffffff;
+  border: 2px solid #f6675e;
+  box-shadow: 0 4px 14px rgba(246, 103, 94, 0.45);
   z-index: 1;
 }
 
@@ -116,21 +143,21 @@
   background: url("/logo-icon.png") center / contain no-repeat;
 }
 
-.date-input {
-  color-scheme: dark;
-}
-
-.date-input::-webkit-calendar-picker-indicator {
-  filter: invert(0.7);
-  cursor: pointer;
-}
-
 .kiptech-map-pin-point {
   width: 0;
   height: 0;
   margin-top: -5px;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
-  border-top: 11px solid #7c3aed;
-  filter: drop-shadow(0 2px 4px rgba(124, 58, 237, 0.35));
+  border-top: 11px solid #f6675e;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+/* Soften OpenStreetMap's colours to sit with the cream theme. */
+.kiptech-map-tiles {
+  filter: saturate(0.35) sepia(0.15) brightness(1.04);
 }

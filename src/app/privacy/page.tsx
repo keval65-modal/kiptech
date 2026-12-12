@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="pt-28 pb-20">
-      <div className="max-w-2xl mx-auto px-6 md:px-12 prose prose-invert">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted hover:text-magic-light mb-10 no-underline">
+      <div className="max-w-2xl mx-auto px-6 md:px-12">
+        <Link href="/" className="flex w-fit items-center gap-2 text-sm text-muted hover:text-brand-ink mb-10 no-underline">
           <ArrowLeft size={16} />
           Back to home
         </Link>
