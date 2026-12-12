@@ -81,11 +81,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${interTight.variable} ${mono.variable} ${outfit.variable}`}
     >
       <body className="font-sans relative">
         <Navbar />
-        <main className="relative z-10">{children}</main>
+        <main className="relative">{children}</main>
         <Footer />
         <WhatsAppButton />
       </body>

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three-stdlib";
 import { featuredProducts, journeySteps } from "@/lib/constants";
 import { measureRoad, roadStore, useRoadState, type StationId } from "@/lib/road-store";
+import { sound } from "@/lib/sound";
 
 /* ------------------------------------------------------------------ */
 /* Palette                                                             */
@@ -75,22 +76,60 @@ function frameAt(curve: THREE.CatmullRomCurve3, u: number) {
 /* Tiles                                                               */
 /* ------------------------------------------------------------------ */
 
-function Tiles({ curve, gateUs, mobile }: { curve: THREE.CatmullRomCurve3; gateUs: number[]; mobile: boolean }) {
+/**
+ * A "joiner" is a tile that starts out floating loose above its gap and
+ * drops into place, on a spring, as the marble gets close: the road builds
+ * itself in front of you. Scroll back and they lift away again.
+ */
+type Joiner = {
+  index: number;
+  u: number;
+  homePos: THREE.Vector3;
+  homeQuat: THREE.Quaternion;
+  awayPos: THREE.Vector3;
+  awayQuat: THREE.Quaternion;
+  value: number;
+  velocity: number;
+  landed: boolean;
+};
+
+/** How far ahead of the marble (in road units) tiles start and finish joining. */
+const JOIN_FAR = 0.06;
+const JOIN_NEAR = 0.014;
+
+function Tiles({
+  curve,
+  gateUs,
+  mobile,
+  reduce,
+}: {
+  curve: THREE.CatmullRomCurve3;
+  gateUs: number[];
+  mobile: boolean;
+  reduce: boolean;
+}) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const spacing = 1.75;
   const count = Math.floor(curve.getLength() / spacing);
   const geometry = useMemo(() => new RoundedBoxGeometry(3.2, 0.45, 1.5, 3, 0.16), []);
+  const joiners = useRef<Joiner[]>([]);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const lastClack = useRef(0);
 
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
-    const dummy = new THREE.Object3D();
     const color = new THREE.Color();
     const rand = rng(7);
+    const jr = rng(1234);
+    const list: Joiner[] = [];
+
     for (let i = 0; i < count; i++) {
       const u = i / (count - 1);
-      const { pos, tangent } = frameAt(curve, u);
+      const { pos, tangent, side } = frameAt(curve, u);
       dummy.position.copy(pos);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1);
       dummy.lookAt(pos.clone().add(tangent));
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
@@ -99,10 +138,77 @@ function Tiles({ curve, gateUs, mobile }: { curve: THREE.CatmullRomCurve3; gateU
       const r = rand();
       color.set(nearGate ? C.coral : r < 0.08 ? C.tileAlt[Math.floor(r * 100) % 3] : C.tile);
       mesh.setColorAt(i, color);
+
+      // Roughly 4 in 10 tiles join in, but never the first stretch or gate tiles.
+      const j = jr();
+      if (!reduce && i > 10 && !nearGate && j < 0.42) {
+        const homeQuat = dummy.quaternion.clone();
+        const tumble = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler((jr() - 0.5) * 2.2, (jr() - 0.5) * 2.2, (jr() - 0.5) * 2.2),
+        );
+        list.push({
+          index: i,
+          u,
+          homePos: pos.clone(),
+          homeQuat,
+          awayPos: pos
+            .clone()
+            .addScaledVector(UP, 3.5 + jr() * 5)
+            .addScaledVector(side, (jr() - 0.5) * 9)
+            .addScaledVector(tangent, (jr() - 0.5) * 3),
+          awayQuat: homeQuat.clone().multiply(tumble),
+          value: 0,
+          velocity: 0,
+          landed: false,
+        });
+      }
     }
+    joiners.current = list;
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [curve, count, gateUs]);
+  }, [curve, count, gateUs, reduce, dummy]);
+
+  useFrame((state, rawDt) => {
+    const mesh = ref.current;
+    const list = joiners.current;
+    if (!mesh || !list.length) return;
+    const dt = Math.min(rawDt, 0.05);
+    const u = toU(displayProgress.current);
+    const t = state.clock.elapsedTime;
+
+    for (const jn of list) {
+      // 1 when the marble is close (or past), 0 when the tile is far ahead.
+      const ahead = jn.u - u;
+      const target = 1 - THREE.MathUtils.smoothstep(ahead, JOIN_NEAR, JOIN_FAR);
+
+      // Under-damped spring: the tile overshoots a touch and settles, like a snap.
+      jn.velocity += ((target - jn.value) * 140 - jn.velocity * 13) * dt;
+      jn.value += jn.velocity * dt;
+
+      const v = jn.value;
+      const c = THREE.MathUtils.clamp(v, 0, 1);
+
+      // Clack when a tile lands; re-arm once it lifts away again.
+      if (!jn.landed && v > 0.97 && jn.velocity > 0.5) {
+        jn.landed = true;
+        if (t - lastClack.current > 0.05 && Math.abs(ahead) < JOIN_FAR) {
+          lastClack.current = t;
+          sound.clack();
+        }
+      } else if (jn.landed && v < 0.5) {
+        jn.landed = false;
+      }
+
+      // Overshoot past 1 dips the tile slightly below the road, then it springs back.
+      dummy.position.lerpVectors(jn.awayPos, jn.homePos, v);
+      if (c < 1) dummy.position.y += Math.sin(t * 1.4 + jn.index) * 0.25 * (1 - c);
+      dummy.quaternion.slerpQuaternions(jn.awayQuat, jn.homeQuat, c);
+      dummy.scale.setScalar(0.65 + 0.35 * c);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(jn.index, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  });
 
   return (
     <instancedMesh ref={ref} args={[geometry, undefined, count]} receiveShadow={!mobile}>
@@ -317,8 +423,25 @@ const displayProgress = { current: 0 };
 
 const MARBLE_R = 0.55;
 
-function Rig({ curve, mobile }: { curve: THREE.CatmullRomCurve3; mobile: boolean }) {
+/** Bounce tuning. */
+const GRAVITY = 32;
+const GATE_HOP = 8.5;
+
+function Rig({
+  curve,
+  mobile,
+  reduce,
+  gateUs,
+}: {
+  curve: THREE.CatmullRomCurve3;
+  mobile: boolean;
+  reduce: boolean;
+  gateUs: number[];
+}) {
   const marble = useRef<THREE.Mesh>(null);
+  const body = useRef<THREE.Group>(null);
+  /** Vertical hop state: height above the tile, vertical speed, and squash. */
+  const hop = useRef({ y: 0, vy: 0, squash: 0, lastU: -1 });
   const marbleMat = useRef<THREE.MeshPhysicalMaterial>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const hemi = useRef<THREE.HemisphereLight>(null);
@@ -350,27 +473,64 @@ function Rig({ curve, mobile }: { curve: THREE.CatmullRomCurve3; mobile: boolean
     const { progress, station } = roadStore.get();
 
     // Weighted follow: the marble eases towards where the scroll says it should be.
+    const before = displayProgress.current;
     displayProgress.current = THREE.MathUtils.damp(displayProgress.current, progress, 5, dt);
+    sound.setRoll(Math.abs(displayProgress.current - before) / Math.max(dt, 1e-3));
     mouse.current.x = THREE.MathUtils.damp(mouse.current.x, mouse.current.target, 3, dt);
 
     const u = toU(displayProgress.current);
     const { pos, tangent, side } = frameAt(curve, u);
 
     // Marble sits on the tile and drifts sideways with the mouse ("tilt").
-    const marblePos = pos.clone().addScaledVector(UP, 0.225 + MARBLE_R).addScaledVector(side, mouse.current.x * 0.85);
-    if (marble.current) {
-      const prev = lastPos.current;
-      if (prev) {
-        const delta = marblePos.clone().sub(prev);
-        const dist = delta.length();
-        if (dist > 1e-5) {
-          tmp.axis.crossVectors(UP, delta).normalize();
-          tmp.q.setFromAxisAngle(tmp.axis, dist / MARBLE_R);
-          marble.current.quaternion.premultiply(tmp.q);
-        }
+    const groundPos = pos.clone().addScaledVector(UP, 0.225 + MARBLE_R).addScaledVector(side, mouse.current.x * 0.85);
+
+    // Rolling: spin by the distance travelled along the ground.
+    const prev = lastPos.current;
+    const travelled = prev ? groundPos.distanceTo(prev) : 0;
+    if (marble.current && prev && travelled > 1e-5) {
+      const delta = groundPos.clone().sub(prev);
+      tmp.axis.crossVectors(UP, delta).normalize();
+      tmp.q.setFromAxisAngle(tmp.axis, travelled / MARBLE_R);
+      marble.current.quaternion.premultiply(tmp.q);
+    }
+    lastPos.current = groundPos.clone();
+
+    // Bouncing: little hops while moving, a big one through each gate.
+    const h = hop.current;
+    if (!reduce) {
+      const speed = travelled / dt;
+      const crossedGate = h.lastU >= 0 && gateUs.some((g) => (h.lastU < g && u >= g) || (h.lastU > g && u <= g));
+      const grounded = h.y <= 0.001 && h.vy <= 0;
+      if (crossedGate && h.y < 0.6) {
+        h.vy = Math.max(h.vy, GATE_HOP);
+        sound.boing();
+      } else if (grounded && speed > 1.2) {
+        h.vy = Math.min(2.2 + speed * 0.1, 6);
       }
-      marble.current.position.copy(marblePos);
-      lastPos.current = marblePos.clone();
+      h.vy -= GRAVITY * dt;
+      h.y += h.vy * dt;
+      if (h.y < 0) {
+        // Landing: squash in proportion to how hard it hit.
+        const impact = -h.vy;
+        if (impact > 2.5) {
+          h.squash = Math.min(impact / 26, 0.32);
+          if (impact > 6) sound.thud(Math.min(impact / 14, 1));
+        }
+        h.y = 0;
+        h.vy = 0;
+      }
+      h.squash = THREE.MathUtils.damp(h.squash, 0, 9, dt);
+    }
+    h.lastU = u;
+
+    const marblePos = groundPos.clone().addScaledVector(UP, h.y);
+    if (body.current) {
+      // Squash on landing, stretch while rising or falling fast.
+      const stretch = THREE.MathUtils.clamp(Math.abs(h.vy) / 60, 0, 0.12);
+      const sy = 1 - h.squash + stretch;
+      const sxz = 1 + h.squash * 0.6 - stretch * 0.5;
+      body.current.position.copy(marblePos).addScaledVector(UP, (sy - 1) * MARBLE_R);
+      body.current.scale.set(sxz, sy, sxz);
     }
 
     // Chase camera: behind, above and a little to the side, looking down the road.
@@ -419,6 +579,7 @@ function Rig({ curve, mobile }: { curve: THREE.CatmullRomCurve3; mobile: boolean
         shadow-camera-bottom={-14}
         shadow-bias={-0.0005}
       />
+      <group ref={body}>
       <mesh ref={marble} castShadow>
         <sphereGeometry args={[MARBLE_R, 48, 32]} />
         <meshPhysicalMaterial
@@ -432,6 +593,7 @@ function Rig({ curve, mobile }: { curve: THREE.CatmullRomCurve3; mobile: boolean
           emissiveIntensity={0.05}
         />
       </mesh>
+      </group>
     </>
   );
 }
@@ -462,12 +624,12 @@ function World({ mobile, reduce }: { mobile: boolean; reduce: boolean }) {
 
   return (
     <>
-      <Tiles curve={curve} gateUs={gateUs} mobile={mobile} />
+      <Tiles curve={curve} gateUs={gateUs} mobile={mobile} reduce={reduce} />
       <Gates curve={curve} us={gateUs} />
       <Coins curve={curve} us={coinUs} reduce={reduce} />
       <Islands curve={curve} mobile={mobile} reduce={reduce} />
       <FloatingShapes curve={curve} mobile={mobile} reduce={reduce} />
-      <Rig curve={curve} mobile={mobile} />
+      <Rig curve={curve} mobile={mobile} reduce={reduce} gateUs={gateUs} />
     </>
   );
 }

@@ -161,3 +161,72 @@
 .kiptech-map-tiles {
   filter: saturate(0.35) sepia(0.15) brightness(1.04);
 }
+
+/* ---------- Kip the mascot ---------- */
+
+.kip-breathe {
+  animation: kip-breathe 3.6s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+
+.kip-blink {
+  animation: kip-blink 4.8s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.kip-talk {
+  animation: kip-talk 0.22s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes kip-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.025, 0.975); }
+}
+
+@keyframes kip-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@keyframes kip-talk {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+/* ---------- Intro card ---------- */
+
+.intro-liquid {
+  background: conic-gradient(from 0deg, #f6675e, #f7c59f, #ffffff, #b9a4f2, #7a5af0, #f6675e);
+  animation: intro-spin 9s linear infinite;
+  filter: blur(28px) saturate(1.2);
+}
+
+@keyframes intro-spin {
+  to { transform: rotate(360deg); }
+}
+
+.intro-caret {
+  animation: intro-caret 1s steps(1) infinite;
+}
+
+@keyframes intro-caret {
+  50% { opacity: 0; }
+}
+
+/* Visitors who've already seen the intro this session, or have no JS. */
+html.intro-seen #kip-intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kip-breathe,
+  .kip-blink,
+  .kip-talk,
+  .intro-liquid,
+  .intro-caret {
+    animation: none !important;
+  }
+}

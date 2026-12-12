@@ -21,6 +21,8 @@ type RoadState = {
   /** Coins (products) the marble has rolled over. */
   coins: number;
   layout: RoadLayout;
+  /** True while the terminal intro covers the page. */
+  introOpen: boolean;
 };
 
 const listeners = new Set<() => void>();
@@ -30,6 +32,7 @@ let state: RoadState = {
   progress: 0,
   coins: 0,
   layout: { start: 0, road: 0.15, products: 0.45, night: 0.75, faq: 1, contact: 1 },
+  introOpen: true,
 };
 
 function emit() {

@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import { navLinks } from "@/lib/constants";
+import { sound, useSoundEnabled } from "@/lib/sound";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const soundOn = useSoundEnabled();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,6 +44,16 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => sound.setEnabled(!soundOn)}
+            className="flex h-10 items-center gap-1.5 rounded-full px-3 text-ink/70 transition-colors hover:bg-white/70 hover:text-ink"
+            aria-pressed={soundOn}
+            aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
+          >
+            {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] lg:inline">Sound</span>
+          </button>
           <Link href="/#contact" className="btn-ink hidden !py-2.5 sm:inline-flex">
             Start a project
             <ArrowUpRight size={16} />
