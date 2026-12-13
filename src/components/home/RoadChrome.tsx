@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { featuredProducts, stations } from "@/lib/constants";
 import { roadStore, useRoadState, type StationId } from "@/lib/road-store";
-
+import { sound } from "@/lib/sound";
 
 /** Sky gradients per station. The backdrop crossfades between them. */
 const skies: Record<StationId, string> = {
@@ -34,6 +34,14 @@ const stars = Array.from({ length: 70 }, (_, i) => {
 export default function RoadChrome() {
   const [active, setActive] = useState<StationId>("start");
   const coins = useRoadState((s) => s.coins);
+  const introOpen = useRoadState((s) => s.introOpen);
+  const lastCoins = useRef(coins);
+
+  // Chime when the marble picks up a new coin (not on page load or while the intro is up).
+  useEffect(() => {
+    if (!introOpen && coins > lastCoins.current) sound.coin(coins);
+    lastCoins.current = coins;
+  }, [coins, introOpen]);
 
   // Which station is crossing the middle of the screen.
   useEffect(() => {
