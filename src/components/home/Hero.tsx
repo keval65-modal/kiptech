@@ -17,14 +17,14 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   return (
-    <section id="start" className="relative flex min-h-[100svh] flex-col justify-between px-6 pb-10 pt-28 md:px-12 lg:px-24">
+    <section id="start" className="relative flex min-h-[100svh] flex-col justify-between px-6 pb-28 pt-28 md:px-12 md:pb-10 lg:px-24">
       <div className="flex items-center justify-between">
         <span className="eyebrow">A product studio from Pune</span>
         <span className="eyebrow hidden sm:inline">Mobile · Web · AI</span>
       </div>
 
-      <div className="max-w-6xl py-16">
-        <h1 className="font-display text-[clamp(3rem,9vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
+      <div className="max-w-6xl py-10 md:py-16">
+        <h1 className="font-display text-[clamp(3rem,9vw,8.5rem)] phone-halo font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
           <motion.span
             className="block"
             initial={{ opacity: 0, y: 40 }}
@@ -45,7 +45,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        className="grid items-end gap-10 lg:grid-cols-[1fr_auto_1fr]"
+        className="phone-scrim grid items-end gap-6 md:gap-10 lg:grid-cols-[1fr_auto_1fr]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.5 }}

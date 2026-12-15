@@ -162,6 +162,25 @@
   filter: saturate(0.35) sepia(0.15) brightness(1.04);
 }
 
+/* ---------- Phone readability ----------
+   On phones the 3D road runs behind the copy, so text blocks get a soft
+   frosted backing there. Larger screens keep the road beside the text. */
+
+@media (max-width: 767px) {
+  .phone-scrim {
+    margin-inline: -0.75rem;
+    padding: 1rem 0.75rem;
+    border-radius: 1.5rem;
+    background: rgb(246 241 234 / 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .phone-halo {
+    text-shadow: 0 0 18px rgb(246 241 234 / 0.9), 0 0 4px rgb(246 241 234 / 0.8);
+  }
+}
+
 /* ---------- Kip the mascot ---------- */
 
 .kip-breathe {

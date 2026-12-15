@@ -16,12 +16,12 @@ export default function Products() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end lg:max-w-[64%] lg:flex-col lg:items-start">
           <div>
             <p className="eyebrow">The road so far</p>
-            <h2 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.04em] md:text-7xl">
+            <h2 className="phone-halo mt-4 max-w-3xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.04em] md:text-7xl">
               {featuredProducts.length === 5 ? "Five" : featuredProducts.length} products.{" "}
               <span className="text-brand-ink">Built end to end.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink/70">
+          <p className="phone-scrim max-w-sm text-sm leading-relaxed text-ink/75">
             Marketplaces, hospitality platforms and an esports HQ, designed and engineered by us from idea to launch.
             It&apos;s the same road we&apos;d build for you.
           </p>
