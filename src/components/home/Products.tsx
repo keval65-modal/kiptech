@@ -449,9 +449,7 @@ export default function Products() {
           <div>
             <p className="eyebrow">The road so far</p>
             <h2 className="phone-halo mt-4 max-w-3xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.04em] md:text-7xl">
-              {featuredProducts.length === 5 ? "Five" : featuredProducts.length}{" "}
-              products.{" "}
-              <span className="text-brand-ink">Built end to end.</span>
+              Products <span className="text-brand-ink">built end to end.</span>
             </h2>
           </div>
           <p className="phone-scrim max-w-sm text-sm leading-relaxed text-ink/75">
