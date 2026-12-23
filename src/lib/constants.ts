@@ -121,12 +121,12 @@ export const products: Product[] = [
   },
   {
     slug: "gnez",
-    name: "Gamerz Nation",
+    name: "Gamerz Nation eSports",
     emoji: "🎮",
     description:
       "Gamerz Nation eSports HQ — gaming lounge platform for competitive play, custom PC builds, and session bookings.",
     longDescription:
-      "Gamerz Nation (gnez.in) powers a premium esports lounge experience — from session bookings and tournaments to custom PC builds and community engagement.",
+      "Gamerz Nation eSports (gnez.in) powers a premium esports lounge experience — from session bookings and tournaments to custom PC builds and community engagement.",
     problem: "Gaming lounges needed a digital platform to manage sessions, events, and community engagement.",
     solution: "An esports HQ platform with session booking, event management, and hardware showcase.",
     features: ["Session booking", "Tournament management", "Custom PC showcase", "Community features", "Lounge dashboard"],
@@ -274,7 +274,7 @@ export const footerLinks = {
     { label: "Thru", href: "/products#thru" },
     { label: "VibesBNB", href: "/products#vibesbnb" },
     { label: "DIFM", href: "/products#difm" },
-    { label: "Gamerz Nation", href: "/products#gnez" },
+    { label: "Gamerz Nation eSports", href: "/products#gnez" },
     { label: "PawsBNB", href: "/products#pawsbnb" },
     { label: "All Products", href: "/products" },
   ],
